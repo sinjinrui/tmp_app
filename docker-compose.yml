@@ -1,0 +1,41 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./backend:/app
+    # depends_on:
+    #   db:
+    #     condition: service_healthy
+    # environment:
+    #   DATABASE_HOST: db
+    #   DATABASE_USER: root
+    #   DATABASE_PASSWORD: mysqlpass
+    #   DATABASE_NAME: backend_development
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+
+  # db:
+  #   image: mysql:8.0
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: mysqlpass
+  #     MYSQL_DATABASE: backend_development
+  #   ports:
+  #     - "3306:3306"
+  #   volumes:
+  #     - mysql-data:/var/lib/mysql
+  #   command: --innodb_force_recovery=1
+  #   healthcheck:
+  #     test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-pmysqlpass"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+volumes:
+  mysql-data:
